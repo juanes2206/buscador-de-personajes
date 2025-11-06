@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoujo Paradise - Buscador de Personajes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">🔍</div>
+                <h1>Buscador Shoujo</h1>
+            </div>
+            <div class="header-stats">
+                <div class="stat">
+                    <span class="stat-number" id="totalCharacters">25</span>
+                    <span class="stat-label">Personajes</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="foundCount">25</span>
+                    <span class="stat-label">Encontrados</span>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="theme-icon" id="themeIcon">🌙</span>
+                <span class="theme-text">Modo Oscuro</span>
+            </button>
+        </div>
+        <p class="subtitle">Encuentra tus personajes favoritos de Paradise Kiss, Kamisama Kiss y Nana</p>
+    </header>
+
+    <main class="container">
+        <!-- Sección de búsqueda -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-input-group">
+                    <div class="search-icon">🌸</div>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Buscar personajes, animes, roles...">
+                    <button class="search-button" id="searchButton">
+                        <span class="search-btn-icon">🔍</span>
+                        Buscar
+                    </button>
+                </div>
+                <div class="search-filters">
+                    <div class="filter-group">
+                        <label for="animeFilter" class="filter-label">Filtrar por anime:</label>
+                        <select id="animeFilter" class="filter-select">
+                            <option value="all">Todos los animes</option>
+                            <option value="Paradise Kiss">Paradise Kiss</option>
+                            <option value="Kamisama Kiss">Kamisama Kiss</option>
+                            <option value="Nana">Nana</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="roleFilter" class="filter-label">Filtrar por rol:</label>
+                        <select id="roleFilter" class="filter-select">
+                            <option value="all">Todos los roles</option>
+                            <option value="Protagonista">Protagonista</option>
+                            <option value="Secundario">Secundario</option>
+                            <option value="Antagonista">Antagonista</option>
+                        </select>
+                    </div>
+                    <button class="clear-filters" id="clearFilters">
+                        <span class="clear-icon">🔄</span>
+                        Limpiar Filtros
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de resultados -->
+        <section class="results-section">
+            <div class="results-header">
+                <h2 class="results-title" id="resultsTitle">Todos los Personajes</h2>
+                <div class="results-controls">
+                    <div class="sort-controls">
+                        <label for="sortSelect" class="sort-label">Ordenar por:</label>
+                        <select id="sortSelect" class="sort-select">
+                            <option value="name">Nombre A-Z</option>
+                            <option value="name-desc">Nombre Z-A</option>
+                            <option value="popularity">Popularidad</option>
+                            <option value="anime">Anime</option>
+                        </select>
+                    </div>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid">
+                            <span>⏹️</span> Grid
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <span>📋</span> Lista
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-info">
+                <div class="results-count" id="resultsCount">
+                    Mostrando <span id="resultsNumber">25</span> de <span id="totalNumber">25</span> personajes
+                </div>
+                <div class="search-time" id="searchTime"></div>
+            </div>
+
+            <div class="characters-container">
+                <div class="characters-grid" id="charactersGrid">
+                    <!-- Los resultados se generarán con JavaScript -->
+                </div>
+                
+                <div class="no-results" id="noResults" style="display: none;">
+                    <div class="no-results-icon">🎭</div>
+                    <h3>No se encontraron resultados</h3>
+                    <p>Intenta con otros términos de búsqueda o ajusta los filtros</p>
+                    <button class="btn btn-primary" id="resetSearch">Mostrar Todos</button>
+                </div>
+
+                <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Buscando personajes...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de búsquedas populares -->
+        <section class="featured-section">
+            <h2 class="section-title">✨ Búsquedas Populares</h2>
+            <div class="popular-searches">
+                <button class="popular-search" data-search="Yukari">Yukari</button>
+                <button class="popular-search" data-search="Nanami">Nanami</button>
+                <button class="popular-search" data-search="Nana">Nana</button>
+                <button class="popular-search" data-search="Tomoe">Tomoe</button>
+                <button class="popular-search" data-search="Paradise Kiss">Paradise Kiss</button>
+                <button class="popular-search" data-search="Protagonista">Protagonistas</button>
+            </div>
+        </section>
+
+        <!-- Sección de estadísticas -->
+        <section class="stats-section">
+            <h2 class="section-title">📊 Estadísticas</h2>
+            <div class="stats-grid">
+                <div class="stat-card large">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalChars">25</span>
+                        <span class="stat-label">Personajes Totales</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👗</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="paradiseChars">8</span>
+                        <span class="stat-label">Paradise Kiss</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🦊</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="kamisamaChars">7</span>
+                        <span class="stat-label">Kamisama Kiss</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎤</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="nanaChars">10</span>
+                        <span class="stat-label">Nana</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 Shoujo Paradise - Buscador de Personajes</p>
+            <div class="footer-info">
+                <span>Base de datos con <strong>25</strong> personajes shoujo cuidadosamente seleccionados</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
